@@ -1,5 +1,13 @@
 # Migration notes
 
+## `@illinois-grad/vue-auth`: upgrading the MSAL Browser peer to 5.32
+
+MSAL Browser 5.32 enables the native platform broker by default outside OIDC
+mode. VueLib still uses the MSAL version installed by your app and does not
+change its peer range. If your app needs to keep browser-only authentication,
+pass `system.allowPlatformBroker: false` in the configuration supplied to
+`msalPlugin`, keeping any other `system` options.
+
 ## `@illinois-grad/vue-useful-api`: `apiWatch` and typed arrays
 
 `apiWatch` now treats typed arrays of the same type with the same elements as
